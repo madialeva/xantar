@@ -16,9 +16,9 @@
 
 ## 4. Uso en el juego
 
-- [ ] 4.1 En `GamepadSource`, leer todos los mandos conectados con un trazado por mando (clave: índice e identificador), que se olvida al desconectarse; verificar con pruebas de: una palanca sin mapeo que juega, dos mandos a la vez, un mando cambiado por otro en el mismo índice y el aviso de desconexión de una palanca (la prueba que hoy exige ignorar los mandos sin mapeo se sustituye)
-- [ ] 4.2 En `TitleScene`, pasar al menú también con la acción `pause`, y añadir a `tools/smoke/scenarios.ts` el escenario `gamepad` (y a la lista de `docs/MANUAL.md`); verificar con `npm run smoke -- gamepad`, mirando en las capturas el menú tras pulsar Start, el chef andando, la nube de pimienta con ×4 y el menú de pausa
-- [ ] 4.3 Actualizar los controles en `README.md` (columna del mando y el párrafo sobre mandos: palancas arcade sin configurar, qué hace cada botón y el selector en DP o LS); verificar con `npm run format:check` y las comprobaciones de entrega
+- [x] 4.1 En `GamepadSource`, leer todos los mandos conectados con un trazado por mando (clave: índice e identificador), que se olvida al desconectarse; verificar con pruebas de: una palanca sin mapeo que juega, dos mandos a la vez, un mando cambiado por otro en el mismo índice y el aviso de desconexión de una palanca (la prueba que hoy exige ignorar los mandos sin mapeo se sustituye)
+- [x] 4.2 En `TitleScene`, pasar al menú también con la acción `pause`, y añadir a `tools/smoke/scenarios.ts` el escenario `gamepad` (y a la lista de `docs/MANUAL.md`); verificar con `npm run smoke -- gamepad`, mirando en las capturas el menú tras pulsar Start, el chef andando, la nube de pimienta con ×4 y el menú de pausa
+- [x] 4.3 Actualizar los controles en `README.md` (columna del mando y el párrafo sobre mandos: palancas arcade sin configurar, qué hace cada botón y el selector en DP o LS); verificar con `npm run format:check` y las comprobaciones de entrega
 
 ## 5. Integración
 

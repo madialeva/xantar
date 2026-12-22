@@ -84,6 +84,22 @@ export const SCENARIOS: Readonly<Record<string, readonly SmokeRun[]>> = {
       ].join(',')
     }
   ],
+  gamepad: [
+    {
+      // An arcade stick without the standard mapping: Start (9) leaves the title and pauses, the
+      // main buttons choose and throw pepper, and the lever comes on axes 6 and 7. The game goes
+      // in slow motion without a GPU, so the wait for the first screen to get ready is long.
+      name: 'gamepad',
+      size: SIZES['16x9'],
+      query: '',
+      steps: [
+        'wait:2500,pad:b9,wait:300,pad:rest,wait:1500,shot:menu',
+        'pad:b0,wait:300,pad:rest,wait:5000',
+        'pad:a6=1,wait:900,shot:walking,pad:b2+a6=1,wait:300,shot:pepper',
+        'pad:b9,wait:300,pad:rest,wait:400,shot:paused'
+      ].join(',')
+    }
+  ],
   audio: [
     {
       name: 'audio',

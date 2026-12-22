@@ -87,6 +87,10 @@ export class RawPadLayout implements PadLayout {
   }
 }
 
+/** The layout a pad needs, by whether the browser knows its buttons. */
+export const createPadLayout = ({ mapping }: PadState): PadLayout =>
+  mapping === 'standard' ? new StandardPadLayout() : new RawPadLayout();
+
 const buttonActions = (buttons: PadState['buttons'], table: ButtonActions): readonly Action[] =>
   buttons.flatMap(({ pressed }, index) => (pressed ? (table.get(index) ?? []) : []));
 

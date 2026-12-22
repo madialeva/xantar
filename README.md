@@ -53,6 +53,7 @@ comes next.
 |   ✅   | Enemies of our own (a chorizo and a corn cob) and two new ingredients, melting cheese and tomato          |   —    |  #56  |
 |   ✅   | Gamepad and touch controls, music and sound effects, CI and a hardened desktop app                        |   —    |  #6   |
 |   ✅   | Public web version at madialeva.github.io                                                                 |   —    |  #14  |
+|   ✅   | Arcade sticks and other pads that the browser does not recognise work as soon as you connect them         |   —    |  #31  |
 |   ⬜   | Replay recording and debug tooling                                                                        | v1.0.0 |  #8   |
 |   ⬜   | In-game level editor with JSON import/export                                                              | later  |  #7   |
 |   ⬜   | Bonus food (ice cream, coffee, fries)                                                                     | later  |  #13  |
@@ -90,8 +91,9 @@ layouts.
 
 ### Starting a game
 
-The title screen waits for a click, a tap or any key, then opens the **main
-menu**: **Play** starts a game and **Options** lets you choose the
+The title screen waits for a click, a tap or any key (on a gamepad or an arcade
+stick, `Start` or a pepper button), then opens the **main menu**: **Play**
+starts a game and **Options** lets you choose the
 **difficulty**, the **language** (Spanish or English; the first time it follows
 your browser), the **music** and **effects** volumes (left and right change
 them; tapping, clicking or confirming one turns it up and, from the top, back to
@@ -100,8 +102,9 @@ and your **best score** are remembered between sessions. In the desktop app the 
 **Quit**, which closes the game; in the browser it has **Quit** when you opened
 the game from another page of the same site (such as the home page of the
 published game), and it takes you back to that page. Menus work with the arrow
-keys and `Enter`, or by clicking or tapping an entry, or with a gamepad; `Esc`
-goes back (in the main menu, when there is **Quit**, it selects it).
+keys and `Enter`, or by clicking or tapping an entry, or with a gamepad or an
+arcade stick; `Esc` goes back (in the main menu, when there is **Quit**, it
+selects it).
 
 The **difficulty** sets how fast the enemies go, and it applies to the next game
 you start:
@@ -117,22 +120,29 @@ you start:
 
 ### Controls
 
-| Action                       | Keyboard                                     | Gamepad                  | Touch screen               |
-| ---------------------------- | -------------------------------------------- | ------------------------ | -------------------------- |
-| Move and climb ladders       | Arrows or `W` `A` `S` `D`                    | D-pad or left stick      | On-screen pad (left panel) |
-| Throw pepper                 | `Space`                                      | `A` or `X`               | Pepper button (right)      |
-| Skip the level clear pause   | `Enter` or `Space`                           | `A`                      | Pepper button              |
-| Pause and resume             | `Esc`, `P` or the pause button               | `Start`                  | Pause button               |
-| Mute and unmute              | `M`                                          | —                        | —                          |
-| Back to the menu (game over) | `Enter`, `Space`, click or tap               | `A`                      | Tap                        |
-| Menus                        | Arrows or `W` `S`, `Enter`, `Esc` to go back | D-pad or stick, `A`, `B` | Tap an entry               |
+| Action                       | Keyboard                                     | Gamepad                  | Arcade stick                     | Touch screen               |
+| ---------------------------- | -------------------------------------------- | ------------------------ | -------------------------------- | -------------------------- |
+| Move and climb ladders       | Arrows or `W` `A` `S` `D`                    | D-pad or left stick      | Lever                            | On-screen pad (left panel) |
+| Throw pepper                 | `Space`                                      | `A` or `X`               | Any main button                  | Pepper button (right)      |
+| Skip the level clear pause   | `Enter` or `Space`                           | `A`                      | Any main button                  | Pepper button              |
+| Pause and resume             | `Esc`, `P` or the pause button               | `Start`                  | `Start`                          | Pause button               |
+| Mute and unmute              | `M`                                          | —                        | —                                | —                          |
+| Back to the menu (game over) | `Enter`, `Space`, click or tap               | `A`                      | Any main button                  | Tap                        |
+| Menus                        | Arrows or `W` `S`, `Enter`, `Esc` to go back | D-pad or stick, `A`, `B` | Lever, any main button, `Select` | Tap an entry               |
 
 You can **change the keys** in **Options → Controls**: pick an action and a
 slot, press the new key (`Esc` cancels, `Backspace` clears the second slot).
 Each action has up to two keys; choosing a key that another action uses swaps
 them, and **Reset** brings back the defaults. `Esc`, `Enter` and `F11` are
-reserved. Gamepads with the standard layout work without setup (press a button
-once so the browser shows it); their buttons cannot be changed.
+reserved.
+
+Gamepads and arcade sticks work without setup: press a button once so the
+browser shows them. Their buttons cannot be changed. Any pad that the browser
+does not recognise follows the arcade stick column; a stick that it takes for a
+standard gamepad follows the gamepad one. The **main buttons** of a stick are
+its eight big ones, and on some sticks `Select` is called `Share` and `Start` is
+called `Options`. If yours has a switch for what the lever sends, set it to
+d-pad (`DP`) or left stick (`LS`), not to right stick (`RS`).
 
 The on-screen pad and pepper button appear as soon as you touch the screen,
 and you can walk and throw pepper with two fingers at once. The game is always
@@ -144,8 +154,9 @@ around anywhere on it. When you reach the height of a platform, press left or
 right to step onto it; keep holding up or down and you climb straight on to the
 next ladder without stopping.
 
-The game also pauses on its own when its window loses the focus or a gamepad is
-disconnected. The pause menu lets you resume or quit to the main menu.
+The game also pauses on its own when its window loses the focus or a gamepad or
+arcade stick is disconnected. The pause menu lets you resume or quit to the main
+menu.
 
 ### Ingredients and falls
 
