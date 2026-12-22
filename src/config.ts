@@ -2,7 +2,7 @@ import { CELL_UNITS, ROW_UNITS } from './sim/rules';
 
 /** Width of a column of the board in logical units: wider than a character of the original. */
 export const TILE = CELL_UNITS;
-/** Height of a row of the board in logical units: taller than a column is wide. */
+/** Height of a row of the board in logical units: taller than a character of the original. */
 export const ROW = ROW_UNITS;
 export const COLS = 39;
 export const ROWS = 30;

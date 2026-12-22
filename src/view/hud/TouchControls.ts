@@ -8,10 +8,15 @@ import type { ArtFactory } from '../raster/ArtFactory';
 const MARGIN = 8;
 const PADDING = 10;
 const MAX_SIZE = 160;
+/** What a control leaves free across its panel, so that its art stays on the background. */
+const SIDE_GAP = 1.5 * MARGIN;
 /** Share of the radius around the centre of the pad where a finger means no direction. */
 const DEAD_ZONE = 0.22;
-/** A touch a little outside a control still counts, as fingers are not precise. */
-const REACH = 1.15;
+/**
+ * How far from its centre a touch counts for a control: a little outside the largest one, as
+ * fingers are not precise. Narrow panels draw the controls smaller, but as easy to touch.
+ */
+const REACH = (MAX_SIZE / 2) * 1.15;
 const IDLE_ALPHA = 0.85;
 const PRESSED_SCALE = 0.92;
 
@@ -75,8 +80,7 @@ export class TouchControls {
   /** Puts the controls at the bottom of the side panels, as large as the panels allow. */
   layout({ leftPanel, rightPanel }: Layout): void {
     const fit = (panel: Rect, control: Placed): void => {
-      const width = panel.width - 2 * MARGIN;
-      const size = Math.min(width - MARGIN, MAX_SIZE);
+      const size = Math.min(panel.width - SIDE_GAP, MAX_SIZE);
       control.radius = size / 2;
       control.x = panel.x + panel.width / 2;
       control.y = panel.y + panel.height - MARGIN - PADDING - control.radius;
@@ -129,7 +133,7 @@ export class TouchControls {
   }
 
   #reaches(control: Placed, x: number, y: number): boolean {
-    return Math.hypot(x - control.x, y - control.y) <= control.radius * REACH;
+    return Math.hypot(x - control.x, y - control.y) <= REACH;
   }
 
   #world(pointer: Phaser.Input.Pointer): Phaser.Math.Vector2 {

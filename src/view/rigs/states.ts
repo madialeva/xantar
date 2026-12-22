@@ -59,7 +59,7 @@ export const chefStates: Readonly<Record<ChefAnimation, AnimationState>> = {
 };
 
 /** How far the eyes follow a dancing body between its first and last frames. */
-const BEND_EYES_DX = 3;
+const BEND_EYES_DX = 3.6;
 /** How far the chorizo's tied tip leans each way, and how far behind the bend it lags. */
 const KNOT_DEGREES = 14;
 const KNOT_LAG_MS = STEP_MS / 4;

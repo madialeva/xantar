@@ -36,9 +36,9 @@ import {
 const PX_PER_TILE = ORIGINAL_CELL_UNITS;
 
 describe('rules', () => {
-  it('measures the original in characters at twice their size and draws a cell two units wider', () => {
+  it('measures the original in characters at twice their size and draws a cell six units wider', () => {
     expect(ORIGINAL_CELL_UNITS).toBe(16);
-    expect(CELL_UNITS).toBe(18);
+    expect(CELL_UNITS).toBe(22);
   });
 
   it('keeps the speeds measured in the original game, enemies at 5/8 of the chef', () => {
@@ -48,7 +48,7 @@ describe('rules', () => {
     expect(ENEMY_CLIMB_SPEED * PX_PER_TILE).toBe(27);
   });
 
-  it('makes rows taller than cells are wide, so a ladder run leaves room for the chef', () => {
+  it('makes rows taller than a character of the original, so a ladder run leaves room for the chef', () => {
     const platform = 8;
     const chef = 32;
     expect(ROW_UNITS).toBe(21);

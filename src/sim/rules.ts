@@ -10,14 +10,15 @@ export const TICK_MS = 1000 / TICKS_PER_SECOND;
  */
 export const ORIGINAL_CELL_UNITS = 16;
 /**
- * Width of a cell in logical units: one character of the original screen at ×2 and two units
- * more, so the board fills more of a landscape screen. Only the drawing gets wider: the game
- * still counts in cells.
+ * Width of a cell in logical units: one character of the original screen at ×2 and six units
+ * more, so the board fills more of a landscape screen and everything on it is broader. Only the
+ * drawing gets wider: the game still counts in cells.
  */
-export const CELL_UNITS = ORIGINAL_CELL_UNITS + 2;
+export const CELL_UNITS = ORIGINAL_CELL_UNITS + 6;
 /**
- * Height of a row in logical units: taller than a cell is wide, so that two floors one ladder run
- * apart (two rows) leave the chef standing between their platforms with a little room to spare.
+ * Height of a row in logical units: taller than a character of the original, so that two floors
+ * one ladder run apart (two rows) leave the chef standing between their platforms with a little
+ * room to spare.
  */
 export const ROW_UNITS = 21;
 /**

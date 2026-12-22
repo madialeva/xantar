@@ -321,8 +321,8 @@ Conceptos de Phaser que aparecen en el proyecto:
 - **Coordenadas de mundo**: dónde están las cosas en el juego.
 - **Coordenadas de pantalla**: en qué píxel del monitor se dibujan.
 - **Unidades lógicas**: una unidad de medida propia del juego,
-  independiente del monitor. En Xantar una casilla (*tile*) mide 18 unidades
-  de ancho y 21 de alto, y el tablero mide 702×630 (39×30 casillas). La
+  independiente del monitor. En Xantar una casilla (*tile*) mide 22 unidades
+  de ancho y 21 de alto, y el tablero mide 858×630 (39×30 casillas). La
   simulación va todavía más allá y trabaja directamente en columnas y filas.
 
 La cámara es la que traduce del mundo a la pantalla. Así, el código de juego
@@ -334,7 +334,7 @@ Muchos juegos clásicos se construyen sobre una **rejilla** (*grid*) de
 casillas (*tiles*): el escenario es una matriz de piezas (plataforma,
 escalera, vacío) y los objetos se alinean a ella. Simplifica el diseño de
 niveles, las colisiones y la búsqueda de caminos. Xantar usa una rejilla de
-casillas de 18×21 unidades ([`src/config.ts`](../src/config.ts)) y la regla del
+casillas de 22×21 unidades ([`src/config.ts`](../src/config.ts)) y la regla del
 proyecto es no
 "inventar" posiciones de pantalla a mano, sino calcularlas desde la rejilla.
 
@@ -349,9 +349,11 @@ salgan solas: si la casilla y el personaje no encajan, ningún nivel quedará
 bien por mucho que se retoque. Por eso el dibujo del personaje se ajusta a la
 rejilla, y no al revés: en Xantar cada personaje lleva una escala en sus datos
 que lo deja en 32 unidades de alto, aplicada alrededor de los pies para que
-siga pisando el suelo, y un ensanche (`widen`) que lo hace dos unidades más
-ancho para ir con las casillas, que se dibujan más anchas que las del original
-(lo cuenta el párrafo siguiente).
+siga pisando el suelo, y está modelado a lo ancho para ir con las casillas, que
+se dibujan más anchas que las del original (lo cuenta el párrafo siguiente).
+Estirar la imagen a lo ancho sería más rápido, pero solo cuela con unos pocos
+puntos por ciento: a partir de ahí los ojos y todo lo redondo salen ovalados, y
+hay que volver a dibujar el personaje.
 
 Las casillas no tienen por qué ser cuadradas. En el original las plataformas
 son una raya de 2 píxeles y entre dos pisos unidos por un tramo de escalera
@@ -366,12 +368,12 @@ mismo tiempo que en el original: es la rejilla, y no el dibujo, la que marca el
 ritmo del juego.
 
 Con el ancho pasa lo mismo. El original se jugaba en un monitor vertical y
-Xantar se juega en pantallas apaisadas, así que las casillas se dibujan de 18
-unidades de ancho en vez de 16, y con ellas la escalera, cada trozo de
-ingrediente y, dos unidades más anchos, los personajes. El juego no cambia: las
+Xantar se juega en pantallas apaisadas, así que las casillas se dibujan de 22
+unidades de ancho en vez de 16, y con ellas, en la misma proporción, la
+escalera, cada trozo de ingrediente y los personajes. El juego no cambia: las
 velocidades y distancias medidas en el original se siguen contando a 16
 unidades por casilla, así que una casilla se cruza en el mismo tiempo; solo que
-en pantalla todo es algo más ancho y se mueve algo más deprisa.
+en pantalla todo es más ancho y se mueve algo más deprisa.
 
 ### 7.3 Resolución, proporción y escalado
 
@@ -388,12 +390,13 @@ en pantalla todo es algo más ancho y se mueve algo más deprisa.
   - **Escalado entero** (×2, ×3…): típico del pixel art para que cada píxel se
     vea nítido.
 
-**En Xantar** el tablero es siempre 702×630 lógico y está centrado. El área de
-juego mide 630 de alto y entre 894 y 1512 de ancho según la proporción de la
+**En Xantar** el tablero es siempre 858×630 lógico y está centrado. El área de
+juego mide 630 de alto y entre 1050 y 1512 de ancho según la proporción de la
 ventana ([`computeLayout`](../src/view/layout/computeLayout.ts)); el espacio de
-los lados son los **paneles laterales** del HUD. Así, en 16:9, en 16:10 y en
-móviles en horizontal no hay bandas negras; en ventanas más cuadradas, como
-4:3 o 5:4, sí aparecen arriba y abajo.
+los lados son los **paneles laterales** del HUD. Así, en 16:9 y en móviles en
+horizontal no hay bandas; en ventanas más cuadradas, como 4:3 o 5:4, aparecen
+arriba y abajo (en 16:10, apenas un 2 % a cada lado). La página tiene el mismo
+color de fondo que el juego, así que las bandas se ven como un margen.
 
 ### 7.4 Pantallas de alta densidad y nivel de escala
 
@@ -488,6 +491,13 @@ Dos ideas del render de Xantar que sirven para cualquier juego:
 - **Guía de estilo**: el documento que fija las reglas visuales (paleta,
   grosores, radios, sombras, tipografía) para que todo parezca hecho por la
   misma mano.
+- **Contraste entre figura y fondo**: lo que el jugador sigue con la vista tiene
+  que recortarse contra lo que haya detrás, y eso manda sobre lo realista o lo
+  bonito que sea el escenario. Las escaleras de Xantar fueron de madera clara
+  hasta que se vio que el chef, blanco y rubio, desaparecía al subir por ellas;
+  ahora son de un verde azulado que no lleva ningún personaje. Se elige
+  probando colores sobre capturas reales, con todos los personajes y a tamaño de
+  móvil, y midiendo cuánto se parece cada borde a lo que tiene al lado.
 - **Referencias y bocetos**: un personaje nuevo se diseña mejor a partir de
   fotos de lo que quiere parecer (el chorizo de Xantar sale de una foto de
   chorizo fresco gallego) y se valida antes de tocar el juego. En Xantar los

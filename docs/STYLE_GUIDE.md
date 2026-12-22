@@ -15,17 +15,17 @@ en español de forma provisional; se traducirá al inglés más adelante.
 
 ## 1. Unidades y rejilla
 
-- Todo se mide en **unidades lógicas**: una casilla del tablero mide 18 de
-  ancho (un carácter de la pantalla del original a escala ×2, 16, y dos más
-  para aprovechar las pantallas apaisadas) y 21 de alto, y el tablero 702×630
+- Todo se mide en **unidades lógicas**: una casilla del tablero mide 22 de
+  ancho (un carácter de la pantalla del original a escala ×2, 16, y seis más
+  para aprovechar las pantallas apaisadas) y 21 de alto, y el tablero 858×630
   (las 39×30 casillas del original). Las filas
   son algo más altas que medio cocinero para que, con plataformas de 8 de
   grueso, entre dos pisos separados por dos filas (un tramo de escalera) quepa
   el chef de pie con 2 unidades de holgura: 2, 3 o 4 tramos miden 2, 3 o 4
   cocineros sin contar lo que la escalera se solapa con las plataformas. El
-  chef mide 32 de alto y un ingrediente de cuatro trozos, 72 de ancho. Los
-  personajes se dibujan algo más anchos que su arte (`widen` = 34/32 en los
-  rigs), dos unidades más en los 32 del chef, para ir con las casillas. El juego
+  chef mide 32 de alto y un ingrediente de cuatro trozos, 88 de ancho. Los
+  personajes están modelados a lo ancho para ir con las casillas: el arte nunca
+  se estira al dibujarlo, porque los ojos saldrían ovalados. El juego
   dibuja cada gráfico a su tamaño lógico multiplicado por el nivel de escala (4
   en esta versión): un gráfico de 16×16 acaba siendo una textura de 64×64
   píxeles. El objetivo son pantallas Full HD o mayores.
@@ -37,14 +37,14 @@ en español de forma provisional; se traducirá al inglés más adelante.
 
 | Elemento | Tamaño | Cómo se coloca |
 |---|---|---|
-| Tramo de plataforma (`platform.left/mid/right`), cruce (`crossing`) | 18×8 | centrado en la línea de la plataforma; la cara superior (línea − 4) es el suelo; el cruce es la ranura oscura por la que pasa la escalera |
-| Largueros en un cruce (`ladder.rails`, renderizado) | 18×8 | encima del cruce, para que la escalera se vea atravesar la plataforma |
-| Pasarela de entrada (`walkway`) | 18×8 | una por casilla de pasarela, centrada en la línea del piso; más fina y oscura que la plataforma (`platformEdge`, sin brillo) para que se lea como prolongación del piso por la que entran los enemigos y no como suelo del chef |
-| Escalera (`ladder`, renderizada) | 18×21 | una por fila, desde la línea de un piso hasta la del siguiente, detrás de las plataformas; madera de abedul, clara y cremosa con una veta dorada fina, para que el tablero no se vea tan oscuro, con cuatro peldaños redondos por fila que se repiten sin costuras |
-| Plato (`plate.left/mid/right`) | 18×10 | centrado en la línea del plato |
-| Segmento de ingrediente (`<tipo>.left/mid/right`) | 18×(12–18) | apoyado sobre el suelo de la plataforma |
+| Tramo de plataforma (`platform.left/mid/right`), cruce (`crossing`) | 22×8 | centrado en la línea de la plataforma; la cara superior (línea − 4) es el suelo; el cruce es la ranura oscura por la que pasa la escalera |
+| Largueros en un cruce (`ladder.rails`, renderizado) | 22×8 | encima del cruce, para que la escalera se vea atravesar la plataforma |
+| Pasarela de entrada (`walkway`) | 22×8 | una por casilla de pasarela, centrada en la línea del piso; más fina y oscura que la plataforma (`platformEdge`, sin brillo) para que se lea como prolongación del piso por la que entran los enemigos y no como suelo del chef |
+| Escalera (`ladder`, renderizada) | 22×21 | una por fila, desde la línea de un piso hasta la del siguiente, detrás de las plataformas; madera pintada de verde azulado (ver 2.4), con cuatro peldaños redondos por fila que se repiten sin costuras |
+| Plato (`plate.left/mid/right`) | 22×10 | centrado en la línea del plato |
+| Segmento de ingrediente (`<tipo>.left/mid/right`) | 22×(9–18) | apoyado sobre el suelo de la plataforma |
 | Partes de personaje | según el rig | el punto de anclaje está 14 por encima de la línea de la plataforma (`characterY`); los pies tocan el suelo (+10 respecto al anclaje) |
-| Fondo del tablero (`board.backdrop`) | 702×630 | detrás de todo |
+| Fondo del tablero (`board.backdrop`) | 858×630 | detrás de todo |
 
 Un tramo de 2 casillas usa `left` + `right`; de 3, `left` + `mid` + `right`; de
 4 o más, `mid` repetido entre los extremos. Un tramo de una sola casilla usa
@@ -96,9 +96,8 @@ Lo generan los scripts de `tools/blender/` (ver el manual del desarrollador,
   `tmp/blender/metrics.json`) menos la unidad del margen de la sombra; si cambia
   la forma de un ingrediente, se recalcula así y se comprueba apilando una
   hamburguesa.
-- Un ingrediente mide 72 de ancho (cuatro casillas de 18, unos dos cocineros,
-  como en el original) y sus extremos redondeados caben en el primer y el
-  último tramo.
+- Un ingrediente mide 88 de ancho (cuatro casillas de 22) y sus extremos
+  redondeados caben en el primer y el último tramo.
 - La **carne** es de un marrón a la brasa claro y cálido (luminancia media de
   la imagen entre 80 y 100), para que se reconozca sobre el fondo del tablero
   sin confundirse con los panes; las marcas de parrilla siguen oscuras.
@@ -109,12 +108,12 @@ Lo generan los scripts de `tools/blender/` (ver el manual del desarrollador,
 
 | Ingrediente | Imagen | Forma |
 |---|---|---|
-| `bunTop` | 18×18 | cúpula de 13,5 de alto con semillas de sésamo que, también vista de frente, baja en el primer y el último tramo hasta un 25 % de su altura en la punta |
-| `lettuce` | 18×14 | dos hojas posadas con el borde rizado colgando, la de arriba a 10,5 |
-| `patty` | 18×17 | disco de 13 de alto con borde irregular y marcas de parrilla |
-| `bunBottom` | 18×16 | base de 12 de alto, más ancha en el corte, con la miga a la vista |
-| `cheese` | 18×11 | loncha de cheddar de 2 de grueso, amarilla anaranjada, cérea y brillante, que se derrite por el borde de delante en dos lágrimas de punta redonda por casilla (de 3,4 y 1,8 de largo) y cae en las esquinas de los extremos |
-| `tomato` | 18×9 | una rodaja por casilla, de 9,8 de radio y 4,2 de grueso, inclinada 8° hacia la cámara para que se vea el corte: piel roja brillante, carne roja, cuatro cámaras con semillas claras y el centro más claro; las de los extremos, 0,8 hacia dentro |
+| `bunTop` | 22×18 | cúpula de 13,5 de alto con semillas de sésamo que, también vista de frente, baja en el primer y el último tramo hasta un 25 % de su altura en la punta |
+| `lettuce` | 22×14 | dos hojas posadas con el borde rizado colgando, la de arriba a 10,5 |
+| `patty` | 22×17 | disco de 13 de alto con borde irregular y marcas de parrilla |
+| `bunBottom` | 22×16 | base de 12 de alto, más ancha en el corte, con la miga a la vista |
+| `cheese` | 22×11 | loncha de cheddar de 2 de grueso, amarilla anaranjada, cérea y brillante, que se derrite por el borde de delante en dos lágrimas de punta redonda por casilla (de 3,4 y 1,8 de largo) y cae en las esquinas de los extremos |
+| `tomato` | 22×9 | una rodaja por casilla, de 12 de radio y 4,2 de grueso, inclinada 5,6° hacia la cámara para que se vea el corte: piel roja brillante, carne roja, cuatro cámaras con semillas claras y el centro más claro; las de los extremos, 1 hacia dentro |
 
 ### 2.3 Personajes
 
@@ -130,7 +129,8 @@ Lo generan los scripts de `tools/blender/` (ver el manual del desarrollador,
   `src/view/rigs/rigs.ts`) que lo deja en **32 unidades**, dos casillas: el chef
   a 0,82 y los enemigos entre 30 y 33 (el chorizo a 0,85, la mazorca a 0,9 y
   la cebolla a 0,91). La escala se aplica alrededor de los pies, que siguen en el
-  suelo. `rigHeights.test.ts` mide la altura con los píxeles opacos.
+  suelo. De ancho, el cuerpo ocupa algo más de media casilla (la cebolla, algo
+  más de una). `rigSizes.test.ts` mide el alto y el ancho con los píxeles opacos.
 - **Enemigos**: de la altura del chef, con piernas de su color y zapatillas blancas, ojos grandes con cejas
   de enfadado. Partes: `body`, `eyes` y `leg` (una imagen para las dos piernas);
   además, el chorizo tiene `knot` y la mazorca `huskBack`, `huskFront` y `silk`.
@@ -140,7 +140,7 @@ Lo generan los scripts de `tools/blender/` (ver el manual del desarrollador,
   lengua rosa al fondo. Va dentro de la imagen del cuerpo, para que se doble o
   se incline con él.
 - **Chorizo**: un chorizo fresco gallego de pie, gordo y de tripa lisa y
-  brillante (5,6 de radio y 27,5 de alto), rojo pimentón con vetas de grasa
+  brillante (7,3 de radio y 27,5 de alto), rojo pimentón con vetas de grasa
   naranjas y amarillas que se transparentan, los extremos redondeados y atados
   con tres vueltas de cordel rojo. Arriba, por encima del atado, la punta
   retorcida de la tripa con un cabo de cordel suelto hacia atrás y otro corto
@@ -150,8 +150,8 @@ Lo generan los scripts de `tools/blender/` (ver el manual del desarrollador,
   `body`, `bendFront1`, `bendFront2`); los ojos son una parte aparte que el juego
   desplaza para seguir la doblez y la punta atada se inclina a un lado y a otro
   un poco por detrás.
-- **Mazorca**: una mazorca de maíz amarillo de pie (5,4 de radio y 23 de alto),
-  con 16 filas de granos brillantes, cada uno de un amarillo algo distinto,
+- **Mazorca**: una mazorca de maíz amarillo de pie (7 de radio y 23 de alto),
+  con 20 filas de granos brillantes, cada uno de un amarillo algo distinto,
   sobre un núcleo más oscuro; las hojas de la vaina, verdes con nervios y más
   claras en la punta, peladas hacia abajo alrededor de su base como una falda
   (las de delante, `corn.huskFront`, y las de detrás, `corn.huskBack`); y un
@@ -160,8 +160,9 @@ Lo generan los scripts de `tools/blender/` (ver el manual del desarrollador,
   a un lado en un paso y al otro en el siguiente, los ojos y el pelo siguen lo
   alto del cuerpo, y la falda y el pelo se inclinan a la contra, un poco por
   detrás.
-- **Cebolla**: una rodaja gruesa de cebolla morada (24 unidades de diámetro y 5
-  de grueso, con los bordes redondeados) de pie sobre dos piernas moradas. De
+- **Cebolla**: una rodaja gruesa y algo ovalada de cebolla morada (28 unidades de
+  ancho, 24 de alto y 5 de grueso, con los bordes redondeados) de pie sobre dos
+  piernas moradas. De
   frente se ven anillos concéntricos blancos con el borde violeta, más morados
   hacia fuera, dentro de una piel morada oscura y brillante; de canto, una
   barra morada. Los ojos asoman por encima del borde de arriba. En lugar de
@@ -173,6 +174,20 @@ Lo generan los scripts de `tools/blender/` (ver el manual del desarrollador,
   fotograma.
 - El resto de la animación (rebote, balanceo, *squash & stretch*) se hace
   moviendo y escalando partes.
+
+### 2.4 Escalera
+
+- Madera **pintada de verde azulado**, con la veta fina a la vista y un barniz
+  ligero: largueros de `#1F7A75` a `#58C6BB` (del fondo de la veta a lo más
+  claro) y peldaños de `#145854` a `#3E9189`, con la mitad de luz.
+- El color sale de lo que tiene delante: los personajes son blancos, rubios,
+  rojos, amarillos y morados, y las plataformas, azules. Un verde azulado de tono
+  medio está lejos de todos ellos y se ve bien sobre el fondo oscuro. Los
+  peldaños, más oscuros, son lo que queda justo detrás del personaje, así que no
+  compiten con él.
+- Si se cambia, hay que comprobar a los cuatro personajes trepando, también a
+  tamaño de móvil: con la madera clara de abedul de versiones anteriores, casi
+  la mitad del contorno del chef se confundía con la escalera.
 
 ## 3. Arte vectorial
 
@@ -187,7 +202,6 @@ mediante una clase, y el juego le da el color de `PALETTE`
 | `background` | `#14181f` | fondo fuera del tablero |
 | `backdrop` / `backdropAccent` | `#1b2130` / `#232b3d` | fondo del tablero y su motivo |
 | `platform` / `platformEdge` | `#3d7ea6` / `#2c5d7c` | losa de plataforma y su canto |
-| `ladder` / `ladderShade` | `#c98b4a` / `#9a6633` | largueros y peldaños |
 | `plate` / `plateEdge` | `#e8edf2` / `#a9b4c0` | platos |
 | `chef` / `chefShade` | `#ffffff` / `#d7dde5` | icono de vidas (gorro) |
 | `sausage` / `scarf` / `pupil` | `#c8442f` / `#e2504c` / `#1d1f24` | pimentero del HUD y motas de la nube de pimienta |
@@ -203,8 +217,8 @@ Para añadir un token hay que añadirlo a `PALETTE_TOKENS` y darle color en
 
 - **Contorno**: `stroke-width="1.5"`, `stroke-linejoin="round"`,
   `stroke-linecap="round"`, clase `s-outline`. Lo llevan platos, efectos e
-  iconos. Las plataformas y escaleras no llevan contorno: se distinguen por el
-  canto (`platformEdge`, `ladderShade`).
+  iconos. Las plataformas no llevan contorno: se distinguen por el canto
+  (`platformEdge`).
 - **Radios**: 3 en piezas pequeñas (peldaños, iconos) y 6 en piezas grandes
   (fondo de los paneles). Los extremos `left` y `right` de plataformas y platos
   van redondeados solo por fuera; el tramo `mid` es recto para que se lean
