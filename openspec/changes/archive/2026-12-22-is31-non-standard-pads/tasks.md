@@ -23,7 +23,7 @@
 ## 5. Integración
 
 - [x] 5.1 Ejecutar las comprobaciones de entrega completas (`npm run lint && npm run format:check && npm run typecheck && npm run test && npm run build`), `npm run smoke` y `openspec validate is31-non-standard-pads --strict`; verificar que todo termina sin errores
-- [ ] 5.2 Jugar con la Qanba Titan en `npm run dev:desktop` y en Chrome (`npm run dev`), con el selector en DP y en LS: salir del título con Start, elegir en los menús, andar, trepar, lanzar pimienta con los ocho botones, volver con Select (Share), pausar con Start (Options) y desconectarla en mitad de la partida (lo verifica el autor)
+- [x] 5.2 Jugar con la Qanba Titan en `npm run dev:desktop` y en Chrome (`npm run dev`), con el selector en DP y en LS: salir del título con Start, elegir en los menús, andar, trepar, lanzar pimienta con los ocho botones, volver con Select (Share), pausar con Start (Options) y desconectarla en mitad de la partida (lo verifica el autor)
 
 ## Workflow follow-up
 
