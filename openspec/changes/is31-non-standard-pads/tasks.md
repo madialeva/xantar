@@ -6,9 +6,9 @@
 
 ## 2. Trazados de mando
 
-- [ ] 2.1 Crear `src/input/padLayouts.ts` con `PadState` (traído de `GamepadSource`, más `id`), la interfaz `PadLayout` y `StandardPadLayout` con la tabla y el stick actuales; mover sus pruebas a `padLayouts.test.ts` sin cambiar lo que esperan; verificar con `npm run test`
-- [ ] 2.2 Añadir `RawPadLayout` (botones 0–7, 8 y 9; primer stick; cruceta de dos ejes que se descarta al dar un valor intermedio; cruceta de un eje en el 9); verificar con pruebas de: la forma de la Qanba en DP y en LS, un mando de seis ejes y otro de siete con cruceta, uno de dos ejes, uno de tres (sin cruceta), las ocho direcciones del eje 9 con su valor de suelta (1,2857) y su 0 inicial, los botones del 10 en adelante sin efecto, y un gatillo analógico al final que se aprieta y se suelta sin dejar ninguna dirección
-- [ ] 2.3 Documentar los dos trazados en `docs/MANUAL.md` (§8.9, el punto del mando, y §9.15, dónde se añade un botón) y en `docs/GAMEDEV_FUNDAMENTALS.md` (§15: qué es un mando sin mapeo y por qué una cruceta puede ser un eje); verificar con `npm run format:check` y las comprobaciones de entrega
+- [x] 2.1 Crear `src/input/padLayouts.ts` con `PadState` (traído de `GamepadSource`, más `id`), la interfaz `PadLayout` y `StandardPadLayout` con la tabla y el stick actuales; mover sus pruebas a `padLayouts.test.ts` sin cambiar lo que esperan; verificar con `npm run test`
+- [x] 2.2 Añadir `RawPadLayout` (botones 0–7, 8 y 9; primer stick; cruceta de dos ejes que se descarta al dar un valor intermedio; cruceta de un eje en el 9); verificar con pruebas de: la forma de la Qanba en DP y en LS, un mando de seis ejes y otro de siete con cruceta, uno de dos ejes, uno de tres (sin cruceta), las ocho direcciones del eje 9 con su valor de suelta (1,2857) y su 0 inicial, los botones del 10 en adelante sin efecto, y un gatillo analógico al final que se aprieta y se suelta sin dejar ninguna dirección
+- [x] 2.3 Documentar los dos trazados en `docs/MANUAL.md` (§8.9, el punto del mando, y §9.15, dónde se añade un botón) y en `docs/GAMEDEV_FUNDAMENTALS.md` (§15: qué es un mando sin mapeo y por qué una cruceta puede ser un eje); verificar con `npm run format:check` y las comprobaciones de entrega
 
 ## 3. Mando simulado en la prueba de humo
 

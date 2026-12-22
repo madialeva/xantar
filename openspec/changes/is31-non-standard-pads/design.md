@@ -99,13 +99,14 @@ Start en el 9 sí son lo habitual (32 de 39 palancas).
    para ese mando.
 3. La **cruceta de un eje**: el 9, si el mando tiene diez o más. Solo cuentan los
    ocho valores exactos (con un margen de 0,1 pasos), así que ni el 0 inicial ni
-   el valor de suelta mueven nada.
+   el valor de suelta mueven nada. Un valor entre dos posiciones lo descarta como
+   en el punto 2: en Linux, el eje 9 puede ser un gatillo.
 
-El punto 2 evita el peor fallo posible: un mando con gatillos analógicos al final
-y sin cruceta (39 de los 758) dejaría al chef subiendo sin parar al soltar el
-gatillo, que vuelve a −1. Chromium no enseña un gatillo hasta que pasa cerca del
-centro, y en ese momento ya da un valor intermedio, así que se descarta antes de
-que pueda hacer daño.
+Descartar esos ejes evita el peor fallo posible: un mando con gatillos analógicos
+al final y sin cruceta (39 de los 758) dejaría al chef subiendo sin parar al
+soltar el gatillo, que vuelve a −1. Chromium no enseña un gatillo hasta que pasa
+cerca del centro, y en ese momento ya da un valor intermedio, así que se descarta
+antes de que pueda hacer daño.
 
 ### 4. Start en el título
 

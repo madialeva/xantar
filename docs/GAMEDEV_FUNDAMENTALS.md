@@ -837,6 +837,16 @@ por tipo de enemigo están previstos en #17.
   mando en cada fotograma. El mapeo *standard* fija qué botón es cada número
   (0 = A, 1 = B, 9 = Start, 12–15 = cruceta). Los sticks nunca vuelven
   exactamente a 0, así que se usa una **zona muerta**.
+- **Mandos sin mapeo**: el navegador solo aplica ese mapeo a los modelos que
+  conoce. Los demás, como muchas palancas arcade, llegan con botones y ejes
+  numerados, sin decir qué es cada uno. Para que funcionen sin configurar nada,
+  Xantar se apoya en lo que casi todos comparten (Select en el botón 8 y Start
+  en el 9) y hace que los ocho primeros botones sirvan para lo mismo.
+- **Una cruceta puede ser un eje**: en esos mandos, la cruceta o la palanca suele
+  llegar como un *hat*: dos ejes que solo dan −1, 0 y 1, o uno solo con ocho
+  posiciones, como una rosa de los vientos. Un gatillo también es un eje, pero
+  suelto descansa en −1: tomado por una cruceta, dejaría una dirección pulsada
+  para siempre. Lo delatan los valores intermedios, que una cruceta nunca da.
 - **Que no se pierda nada**: si una tecla se suelta y se vuelve a pulsar entre
   dos fotogramas, o la ventana pierde el foco con una tecla pulsada, sondear sin
   más fallaría (pulsación perdida o tecla "pegada"). Xantar recuerda las

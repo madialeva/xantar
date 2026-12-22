@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { GamepadSource, type PadState } from './GamepadSource';
+import type { PadState } from '../../input/padLayouts';
+import { GamepadSource } from './GamepadSource';
 
 const pad = (changes: Partial<PadState> & { pressed?: number[] } = {}): PadState => ({
+  id: 'pad',
   index: 0,
   connected: true,
   mapping: 'standard',
@@ -15,24 +17,6 @@ const pad = (changes: Partial<PadState> & { pressed?: number[] } = {}): PadState
 const held = (source: GamepadSource): string[] => [...source.poll().held].sort();
 
 describe('GamepadSource', () => {
-  it('maps the standard buttons to actions', () => {
-    let pads: (PadState | null)[] = [pad({ pressed: [0] })];
-    const source = new GamepadSource(() => pads);
-    expect(held(source)).toEqual(['confirm', 'pepper']);
-    pads = [pad({ pressed: [1, 9, 12] })];
-    expect(held(source)).toEqual(['back', 'pause', 'up']);
-    pads = [pad({ pressed: [2, 15] })];
-    expect(held(source)).toEqual(['pepper', 'right']);
-  });
-
-  it('moves with the left stick beyond the dead zone only', () => {
-    let pads: PadState[] = [pad({ axes: [0.2, -0.3, 0, 0] })];
-    const source = new GamepadSource(() => pads);
-    expect(held(source)).toEqual([]);
-    pads = [pad({ axes: [-0.9, 0.7, 0, 0] })];
-    expect(held(source)).toEqual(['down', 'left']);
-  });
-
   it('ignores pads without the standard mapping and empty slots', () => {
     const source = new GamepadSource(() => [null, pad({ mapping: '', pressed: [0] })]);
     expect(held(source)).toEqual([]);
