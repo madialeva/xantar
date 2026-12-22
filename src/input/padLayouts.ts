@@ -107,7 +107,7 @@ function stickDirections(x = 0, y = 0): readonly Direction[] {
 /**
  * Where the hat points, or `null` when its axes give a value no hat gives: they belong to a
  * stick or a trigger, which may rest at -1 and would hold a direction forever. A hat comes on
- * the last two axes (-1, 0 or 1 each) on Linux and on a single one on Windows and macOS.
+ * the last two axes (-1, 0 or 1 each) on Linux and on one in Chromium for Windows and macOS.
  */
 function hatDirections(axes: readonly number[]): readonly Direction[] | null {
   if (axes.length > SINGLE_HAT_AXIS) return singleHatDirections(axes[SINGLE_HAT_AXIS]);

@@ -27,6 +27,10 @@ Leído en `/dev/input/js0` con la palanca conectada y en el código de Chromium
 | Gatillos | RX y RY descansan en −1; Chromium los da como 0 hasta que pasan cerca del centro |
 | Selector DP/LS/RS (según su manual) | la palanca va a la cruceta, al stick izquierdo (0 y 1) o al derecho (2 y 5) |
 
+Al implementarlo se comprobó en la aplicación compilada, inyectando eventos en el
+dispositivo de la palanca: Chromium la entrega con el mapeo vacío, 8 ejes y 14
+botones, la cruceta en los ejes 6 y 7 y los gatillos a 0.
+
 El orden de los botones 0–13 no se ha pulsado uno a uno: es el que la base de
 datos de SDL (`SDL_GameControllerDB`) da para las otras palancas Qanba de tipo
 PS4 (Drone, Obsidian y Dragon), con los mismos ejes. Lo confirma el autor en la
