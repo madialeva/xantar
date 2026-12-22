@@ -24,10 +24,13 @@ export interface TitleSceneDependencies {
 
 const CHEF_ZOOM = 3;
 const BLINK_MS = 600;
+/** On a gamepad: confirm, pepper or Start, the first thing to press on an arcade machine. */
+const START_ACTIONS = ['confirm', 'pepper', 'pause'] as const;
 
 /**
- * Title screen: waits for the first click, tap or key, which asks for fullscreen and starts
- * the music (browsers need a user gesture for both), then opens the main menu.
+ * Title screen: waits for the first click, tap, key or gamepad button, which asks for
+ * fullscreen and starts the music (browsers need a user gesture for both), then opens the main
+ * menu.
  */
 export default class TitleScene extends Phaser.Scene {
   readonly #deps: TitleSceneDependencies;
@@ -70,7 +73,7 @@ export default class TitleScene extends Phaser.Scene {
 
   override update(): void {
     const { input } = this.#deps;
-    if (input.justPressed('confirm') || input.justPressed('pepper')) {
+    if (START_ACTIONS.some((action) => input.justPressed(action))) {
       this.#start(this.sys.game.device.os.android || this.sys.game.device.os.iOS);
     }
   }
