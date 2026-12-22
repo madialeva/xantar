@@ -2,12 +2,11 @@
 
 Builds each ingredient procedurally, lights it with sun lamps only and renders it with Cycles.
 One Blender unit is one logical unit of the board, and x runs along the four tiles of the
-ingredient (a tile is one 18-unit cell, so an ingredient is 72 wide: about two chefs, as in
-the original). The game draws the middle segment twice in a row, so nothing may change along x
-from one tile to the next: directional light does not, and every texture, displacement and
-pattern repeats exactly once per tile. The rounded ends must fit in the first and last tile. The
-cheese hangs below its base, so it is rendered without the shadow catcher that hides what is
-under the ground.
+ingredient (a tile is one 22-unit cell, so an ingredient is 88 wide). The game draws the middle
+segment twice in a row, so nothing may change along x from one tile to the next: directional
+light does not, and every texture, displacement and pattern repeats exactly once per tile. The
+rounded ends must fit in the first and last tile. The cheese hangs below its base, so it is
+rendered without the shadow catcher that hides what is under the ground.
 
 Run from the repository root:
     blender -b --factory-startup --python tools/blender/ingredients.py -- [--only patty] [--samples N] [--no-hero]
@@ -771,9 +770,9 @@ def build_cheese(scene):
 
 # --- Tomato: four slices, one to a tile, tipped a little towards the camera ---
 
-TOMATO_RADIUS = 9.8
+TOMATO_RADIUS = 12.0
 TOMATO_THICK = 4.2
-TOMATO_TILT = math.radians(8)
+TOMATO_TILT = math.radians(5.6)
 
 
 def tomato_slab():
@@ -839,7 +838,7 @@ def build_tomato(scene):
     lift = TOMATO_THICK / 2 * math.cos(TOMATO_TILT) + TOMATO_RADIUS * math.sin(TOMATO_TILT)
     points = []
     for k in range(TILES):
-        x = TILE * (k + 0.5) + (0.8 if k == 0 else -0.8 if k == TILES - 1 else 0.0)
+        x = TILE * (k + 0.5) + (1.0 if k == 0 else -1.0 if k == TILES - 1 else 0.0)
         obj = add_object(scene, "tomato", tomato_slab(), material)
         obj.matrix_world = Matrix.Translation(Vector((x, 0.0, lift + LIFT))) @ Matrix.Rotation(TOMATO_TILT, 4, "X")
         points += [obj.matrix_world @ v.co for v in obj.data.vertices]

@@ -39,7 +39,7 @@ const required = (text: string | undefined, step: string): string => {
  * `wait:2500,click,down:Right,wait:900,up:Right,shot:game`. `expectQuit` checks that the
  * game asked the desktop app to close; `security` checks that the page cannot reach Node,
  * open windows or navigate away. Touch steps take board coordinates (logical units, the
- * board from 0 to 640; the left panel is negative): `touch:x:y` taps, `touchDown:id:x:y` puts
+ * board from 0 to 858; the left panel is negative): `touch:x:y` taps, `touchDown:id:x:y` puts
  * finger `id` down (or slides it) and `touchUp:id` lifts it. `size:WxH` resizes the window,
  * for example to turn a phone upright, and `reload` reloads the page (settings persist).
  */

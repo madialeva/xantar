@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { TILE, type RenderTier, characterY, platformY } from '../config';
+import { GAME_WIDTH, TILE, type RenderTier, characterY, platformY } from '../config';
 import IngredientView from '../objects/IngredientView';
 import { type IngredientKind, type IngredientSnapshot } from '../sim';
 import { HUD_FONT } from '../view/hud/textStyle';
@@ -120,8 +120,8 @@ export default class ArtSheetScene extends Phaser.Scene {
   ): void {
     const stage = this.add.container(x, y).setScale(SPECIMEN_ZOOM);
     const line = platformY(0) - characterY(0);
-    for (const [index, part] of segmentParts(4).entries()) {
-      stage.add(this.#art.image(`platform.${part}`, (index - 1.5) * TILE, line));
+    for (const [index, part] of segmentParts(3).entries()) {
+      stage.add(this.#art.image(`platform.${part}`, (index - 1) * TILE, line));
     }
     const rig = new CharacterRig(this, this.#art, definition);
     stage.add(rig);
@@ -167,9 +167,10 @@ export default class ArtSheetScene extends Phaser.Scene {
       }
     });
     this.#drawMaze(MARGIN + 440, top + 30);
-    const backdrop = this.#art.image('board.backdrop', SHEET_WIDTH - MARGIN - 80, top + 76);
+    const backdropLeft = SHEET_WIDTH - MARGIN - GAME_WIDTH / 4;
+    const backdrop = this.#art.image('board.backdrop', backdropLeft, top - 2).setOrigin(0);
     backdrop.setScale(backdrop.scale * 0.25);
-    this.#label(SHEET_WIDTH - MARGIN - 160, top + 140, 'board.backdrop (25 %)', 8);
+    this.#label(backdropLeft, top + 162, 'board.backdrop (25 %)', 8);
   }
 
   #drawMaze(left: number, top: number): void {

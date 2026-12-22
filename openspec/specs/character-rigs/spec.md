@@ -19,10 +19,12 @@ del chef SHALL girar alrededor del hombro sin que se vea separación entre el
 brazo y el cuerpo. El chef SHALL medir de pie 32 unidades (dos caracteres del
 original a escala ×2) de los pies a lo alto del gorro, y los enemigos SHALL
 tener aproximadamente la misma altura, con los pies en el suelo de su
-plataforma. Para ir con las casillas, más anchas que las del original, cada
-personaje SHALL dibujarse dos unidades más ancho por cada 32 de su arte (34/32)
-sin cambiar su altura. La composición de cada personaje, incluidos su escala y
-su ensanche, SHALL describirse como datos.
+plataforma. Para ir con las casillas, más anchas que las del original, los
+personajes SHALL ser anchos en la misma proporción, sin cambiar su altura: el
+cuerpo de cada uno SHALL ocupar más de media casilla. Ese ancho SHALL estar en su
+arte, que SHALL NOT estirarse al dibujarlo, para que los ojos y las demás formas
+redondas no se deformen. La composición de cada personaje, incluida su escala,
+SHALL describirse como datos.
 
 #### Scenario: Sustituir el gorro del chef
 - **WHEN** se vuelve a generar el gráfico del gorro del chef con otro modelo
@@ -41,8 +43,8 @@ su ensanche, SHALL describirse como datos.
 
 #### Scenario: Ancho de los personajes
 - **WHEN** el chef o un enemigo se dibuja en el tablero
-- **THEN** se ve 34/32 veces más ancho que su arte a su escala, con la misma
-  altura
+- **THEN** su cuerpo ocupa más de media casilla de ancho y sus ojos se ven
+  redondos, sin estirar
 
 #### Scenario: Altura de los enemigos
 - **WHEN** el chef y un enemigo están de pie en la misma plataforma

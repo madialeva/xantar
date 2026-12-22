@@ -38,8 +38,8 @@ compartir la misma iluminación, con la luz principal desde arriba a la
 izquierda, para que el conjunto sea coherente.
 
 #### Scenario: Segmento de pan
-- **WHEN** se genera un segmento del pan de arriba, de tamaño lógico 16×18
-- **THEN** la imagen mide 64×72 píxeles y el pan se apoya en su borde
+- **WHEN** se genera un segmento del pan de arriba, de tamaño lógico 22×18
+- **THEN** la imagen mide 88×72 píxeles y el pan se apoya en su borde
   inferior
 
 #### Scenario: Pierna de un enemigo
@@ -114,16 +114,17 @@ original.
   claro
 
 ### Requirement: Aspecto de la cebolla
-La cebolla SHALL ser una rodaja gruesa de cebolla morada, de pie sobre dos
-piernas: de frente se ven anillos concéntricos blancos con el borde violeta
-dentro de una piel morada, y de canto, una barra morada. SHALL verse jugosa y
-brillante, con los ojos asomando por encima del borde de arriba, y medir de
-alto, en su postura base, aproximadamente lo mismo que el chef.
+La cebolla SHALL ser una rodaja gruesa de cebolla morada, algo más ancha que
+alta, de pie sobre dos piernas: de frente se ven anillos concéntricos blancos
+con el borde violeta dentro de una piel morada, y de canto, una barra morada.
+SHALL verse jugosa y brillante, con los ojos asomando por encima del borde de
+arriba, y medir de alto, en su postura base, aproximadamente lo mismo que el
+chef.
 
 #### Scenario: Cebolla de frente
 - **WHEN** se dibuja la cebolla en su postura base
-- **THEN** se ve una rodaja redonda con anillos blancos y violetas rodeados de
-  piel morada, y los ojos por encima de ella
+- **THEN** se ve una rodaja algo ovalada con anillos blancos y violetas rodeados
+  de piel morada, y los ojos por encima de ella
 
 #### Scenario: Altura de la cebolla
 - **WHEN** la cebolla y el chef están de pie en la misma plataforma, la cebolla
@@ -133,11 +134,14 @@ alto, en su postura base, aproximadamente lo mismo que el chef.
   pies en la plataforma
 
 ### Requirement: Escalera renderizada
-La escalera SHALL ser de madera de abedul, clara y cremosa, para que el
-tablero no se vea oscuro, con dos largueros y peldaños redondos, y SHALL dibujarse fila a fila con una misma imagen de la altura de una
-fila que se repite sin costuras: cuatro peldaños por fila, más juntos que en las
-primeras versiones pero menos que en el original. En cada cruce SHALL verse
-pasar los largueros a través de la plataforma.
+La escalera SHALL ser de madera pintada de un verde azulado de tono medio, con
+dos largueros y peldaños redondos más oscuros que ellos. El color SHALL
+distinguirse de los de los personajes (blanco, rubio, rojo, amarillo y morado),
+para que destaquen al subir y bajar, del azul de las plataformas y del fondo
+oscuro del tablero. La escalera SHALL dibujarse fila a fila con una misma imagen
+de la altura de una fila que se repite sin costuras: cuatro peldaños por fila,
+más juntos que en las primeras versiones pero menos que en el original. En cada
+cruce SHALL verse pasar los largueros a través de la plataforma.
 
 #### Scenario: Escalera de varias filas
 - **WHEN** se dibuja una escalera que une dos pisos separados por cuatro filas
@@ -148,10 +152,20 @@ pasar los largueros a través de la plataforma.
 - **WHEN** una escalera atraviesa un piso
 - **THEN** sus largueros se ven pasar por la ranura de la plataforma
 
-#### Scenario: Escalera clara
+#### Scenario: Chef en una escalera
+- **WHEN** el chef sube o baja por una escalera, también en la pantalla de un
+  móvil
+- **THEN** su chaqueta y su gorro blancos, su pelo rubio y sus brazos se
+  distinguen a simple vista de los largueros y los peldaños
+
+#### Scenario: Enemigos en una escalera
+- **WHEN** un chorizo, una mazorca o una cebolla sube o baja por una escalera
+- **THEN** su silueta entera se distingue de la escalera
+
+#### Scenario: Escalera sobre el fondo
 - **WHEN** se dibuja el tablero
-- **THEN** las escaleras se ven de un tono de madera claro, que resalta sobre
-  el fondo oscuro
+- **THEN** las escaleras se ven sobre el fondo oscuro y no se confunden con las
+  plataformas
 
 ### Requirement: Fotogramas del cuerpo
 El cuerpo de un enemigo que baila cambiando de forma SHALL tener varias

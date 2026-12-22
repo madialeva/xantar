@@ -230,16 +230,17 @@ def add_eyes(scene, group, centres, facing_angle, size=1.0, brows=True, angry=Tr
 def add_leg(scene, group, colour):
     """One leg with its shoe, hanging from the hip at the rig origin, foot pointing right."""
     leg = glossy("leg", colour, roughness=0.35, coat=0.4, coat_roughness=0.15, sss=0.1)
-    shin = tube("shin", [rig_point(0, y) for y in (0.0, 0.3, 3.5, 6.6, 7.0)], [0.0, 0.95, 0.85, 0.85, 0.0], ring=24)
+    shin = tube("shin", [rig_point(0, y) for y in (0.0, 0.3, 3.5, 6.6, 7.0)], [0.0, 1.2, 1.1, 1.1, 0.0], ring=24)
     place(scene, "shin", shin, leg, Matrix.Identity(4), group)
-    shoe = ellipsoid("shoe", (2.1, 1.4, 1.05))
-    place(scene, "shoe", shoe, shoe_material(), Matrix.Translation(rig_point(0.8, 6.8)), group)
+    shoe = ellipsoid("shoe", (2.6, 1.5, 1.05))
+    place(scene, "shoe", shoe, shoe_material(), Matrix.Translation(rig_point(1.0, 6.8)), group)
 
 
 # --- Enemies (body built at rig position, legs at the rig origin) ---
 
 
 ONION_RADIUS = 12.0
+ONION_WIDEN = 1.18
 ONION_THICKNESS = 5.0
 ONION_CORE = 1.4
 ONION_LAYER = 2.05
@@ -262,17 +263,18 @@ def onion_slice():
 
 
 def build_onion(scene, group, turn=0.0):
-    """Mr Onion: a slice of red onion standing on its edge, turned `turn` degrees about the
-    horizontal axis: face-on at 0, edge-on at 90."""
-    matrix = Matrix.Translation(rig_point(0.0, ONION_CENTRE_Y)) @ Matrix.Rotation(math.radians(turn), 4, "X")
+    """Mr Onion: an oval slice of red onion, wider than it is tall, standing on its edge and
+    turned `turn` degrees about the horizontal axis: face-on at 0, edge-on at 90."""
+    turned = Matrix.Diagonal((ONION_WIDEN, 1.0, 1.0, 1.0)) @ Matrix.Rotation(math.radians(turn), 4, "X")
+    matrix = Matrix.Translation(rig_point(0.0, ONION_CENTRE_Y)) @ turned
     place(scene, "onion", onion_slice(), onion_material(), matrix, group)
 
 
 def onion_eyes(scene, group):
     """Eyes peeking over the top edge of the slice."""
     top = -(ONION_CENTRE_Y - ONION_RADIUS)
-    eyes = [(Vector((x, -3.0, top + 1.5)), 0.0) for x in (-1.0, 3.4)]
-    add_eyes(scene, group, eyes, 0.0, size=0.9)
+    eyes = [(Vector((x, -3.0, top + 1.5)), 0.0) for x in (-1.2, 4.0)]
+    add_eyes(scene, group, eyes, 0.0, size=1.05)
 
 
 def turn_frames(kind):
@@ -345,10 +347,11 @@ def in_mouth(a, z, a0, z0, half_width, smile, height, margin):
 
 # --- Mr Chorizo: a link of fresh Galician chorizo ---
 
-CHORIZO_RADIUS = 5.6
+CHORIZO_RADIUS = 7.3
+CHORIZO_PINCH = 1.45
 CHORIZO_BOTTOM = -3.0
 CHORIZO_TOP = 24.5
-CHORIZO_BOW = 3.4
+CHORIZO_BOW = 4.2
 CHORIZO_EYES_Z = 15.8
 CHORIZO_MOUTH = {"a0": 0.42, "z0": 11.2, "half_width": 0.58, "smile": 0.75, "height": 2.2}
 
@@ -427,7 +430,7 @@ def chorizo_radius(z):
     """Plump and smooth, rounded at the ends and pinched into the tie like a stuffed casing."""
     t = (z - CHORIZO_BOTTOM) / (CHORIZO_TOP - CHORIZO_BOTTOM)
     body = max(0.0, 1 - abs(2 * t - 1) ** 2.4) ** (1 / 2.4)
-    return max(1.15, CHORIZO_RADIUS * body)
+    return max(CHORIZO_PINCH, CHORIZO_RADIUS * body)
 
 
 def chorizo_axis(bend):
@@ -451,8 +454,8 @@ def build_chorizo(scene, group, bend=0.0):
     zs = [CHORIZO_BOTTOM + (CHORIZO_TOP - CHORIZO_BOTTOM) * t for t in stations]
     place(scene, "chorizo", tube("chorizo", [Vector((axis(z), 0, z)) for z in zs], [chorizo_radius(z) for z in zs], ring=96), meat, Matrix.Identity(4), group)
     for z, sign in ((CHORIZO_TOP - 0.2, 1), (CHORIZO_BOTTOM + 0.2, -1)):
-        string_turns(scene, group, Vector((axis(z), 0.0, z - (0.45 if sign > 0 else 0.2))), 1.3, 3, string)
-    place(scene, "nub", ellipsoid("nub", (1.5, 1.5, 1.2)), meat, Matrix.Translation(Vector((0.0, 0.0, CHORIZO_BOTTOM - 0.9))), group)
+        string_turns(scene, group, Vector((axis(z), 0.0, z - (0.45 if sign > 0 else 0.2))), CHORIZO_PINCH + 0.15, 3, string)
+    place(scene, "nub", ellipsoid("nub", (1.9, 1.7, 1.2)), meat, Matrix.Translation(Vector((0.0, 0.0, CHORIZO_BOTTOM - 0.9))), group)
     add_mouth(scene, group, axis, chorizo_radius, lift=0.05, **CHORIZO_MOUTH)
 
 
@@ -462,14 +465,14 @@ def build_chorizo_knot(scene, group):
     meat = chorizo_material()
     string = string_material()
     base = Vector((0.0, 0.0, CHORIZO_TOP + 0.6))
-    neck = tube("neck", [base + Vector((0, 0, h)) for h in (-0.8, 0.0, 0.5, 1.4, 2.3, 2.8, 3.0)], [1.2, 1.1, 1.25, 1.6, 1.45, 0.8, 0.0], ring=48)
+    neck = tube("neck", [base + Vector((0, 0, h)) for h in (-0.8, 0.0, 0.5, 1.4, 2.3, 2.8, 3.0)], [1.5, 1.4, 1.55, 2.0, 1.8, 1.0, 0.0], ring=48)
     place(scene, "nub", neck, meat, Matrix.Identity(4), group)
     tails = (
-        [(0.0, 0.0), (-1.2, 0.4), (-2.6, 0.2), (-3.8, -0.8), (-4.6, -2.2), (-5.0, -3.6)],
-        [(0.0, 0.0), (0.9, 0.5), (1.7, 0.9), (2.3, 0.8)],
+        [(0.0, 0.0), (-1.5, 0.4), (-3.2, 0.2), (-4.7, -0.8), (-5.7, -2.2), (-6.2, -3.6)],
+        [(0.0, 0.0), (1.1, 0.5), (2.1, 0.9), (2.9, 0.8)],
     )
     for points in tails:
-        path = [base + Vector((x, -0.9, z - 0.3)) for x, z in points]
+        path = [base + Vector((x, -1.2, z - 0.3)) for x, z in points]
         radii = [0.18] * (len(path) - 1) + [0.0]
         place(scene, "tail", tube("tail", path, radii, ring=10), string, Matrix.Identity(4), group)
 
@@ -481,15 +484,15 @@ def chorizo_eyes(scene, group):
     for angle in (0.12, 0.72):
         surface = Vector((radius * math.sin(angle), -radius * math.cos(angle), z))
         eyes.append((surface + Vector((math.sin(angle), -math.cos(angle), 0.0)) * 0.2, angle))
-    add_eyes(scene, group, eyes, 0.0, size=1.0)
+    add_eyes(scene, group, eyes, 0.0, size=1.2)
 
 
 # --- Mr Corn: a corn cob ---
 
 COB_BOTTOM = -2.5
 COB_TOP = 20.5
-COB_RADIUS = 5.4
-COB_ROWS = 16
+COB_RADIUS = 7.0
+COB_ROWS = 20
 COB_MOUTH = {"a0": 0.4, "z0": 9.0, "half_width": 0.52, "smile": 0.75, "height": 2.1}
 
 
@@ -598,7 +601,7 @@ def leaf_mesh(azimuth, length, width, droop):
     rows, cols = 24, 9
     for i in range(rows + 1):
         s = i / rows
-        spine = out * (3.6 + length * 0.62 * s**1.15) + Vector((0, 0, 0.8 - length * droop * s + 2.0 * s * s))
+        spine = out * (4.7 + length * 0.62 * s**1.15) + Vector((0, 0, 0.8 - length * droop * s + 2.0 * s * s))
         half = width * math.sin(math.pi * min(1.0, 0.12 + s) ** 0.75) * (1 - s) ** 0.35
         for j in range(cols):
             v = 2 * j / (cols - 1) - 1
@@ -619,7 +622,7 @@ def leaf_mesh(azimuth, length, width, droop):
     return mesh
 
 
-HUSK_LEAVES = [(-0.35, 11.0, 3.4, 0.62), (math.pi + 0.35, 11.0, 3.4, 0.62), (0.75, 10.0, 3.2, 0.55), (math.pi - 0.75, 10.0, 3.2, 0.55), (-math.pi / 2 + 0.25, 8.5, 3.6, 0.7)]
+HUSK_LEAVES = [(-0.35, 14.0, 4.2, 0.48), (math.pi + 0.35, 14.0, 4.2, 0.48), (0.75, 12.8, 4.0, 0.43), (math.pi - 0.75, 12.8, 4.0, 0.43), (-math.pi / 2 + 0.25, 8.5, 4.6, 0.7)]
 
 
 def build_husk(scene, group, front):
@@ -650,8 +653,8 @@ def build_silk(scene, group):
         azimuth = rng.uniform(0, 2 * math.pi)
         lean = rng.uniform(0.2, 1.25)
         length = rng.uniform(3.0, 5.8)
-        curl = rng.uniform(-1.2, 1.2)
-        direction = Vector((math.cos(azimuth) * math.sin(lean), math.sin(azimuth) * math.sin(lean) * 0.6, math.cos(lean)))
+        curl = rng.uniform(-1.5, 1.5)
+        direction = Vector((math.cos(azimuth) * math.sin(lean) * 1.3, math.sin(azimuth) * math.sin(lean) * 0.6, math.cos(lean)))
         points, radii, alongs = [], [], []
         for i in range(13):
             s = i / 12
@@ -674,7 +677,7 @@ def cob_eyes(scene, group):
     for angle in (0.1, 0.7):
         surface = Vector((radius * math.sin(angle), -radius * math.cos(angle), z))
         eyes.append((surface + Vector((math.sin(angle), -math.cos(angle), 0.0)) * 0.3, angle))
-    add_eyes(scene, group, eyes, 0.0, size=0.95)
+    add_eyes(scene, group, eyes, 0.0, size=1.12)
 
 
 # --- Rendering ---
@@ -698,13 +701,13 @@ def rect_from(x, y, width, height, origin_x=0.5, origin_y=0.5):
     return (x - origin_x * width, y - origin_y * height, width, height)
 
 
-LEG_RECT = rect_from(0, 0, 6, 8, 0.5, 0.0)
+LEG_RECT = rect_from(0, 0, 8, 8, 0.5, 0.0)
 
 ENEMIES = {
     "chorizo": {
         "leg": "#8E2412",
-        "body": rect_from(0, 5, 20, 30, 0.5, 1.0),
-        "eyes": rect_from(2.6, -15.8, 12, 7),
+        "body": rect_from(0, 5, 26, 30, 0.5, 1.0),
+        "eyes": rect_from(2.9, -15.8, 14, 9),
         "build": build_chorizo,
         "frames": dance_frames("chorizo", "bend"),
         "add_eyes": chorizo_eyes,
@@ -712,22 +715,22 @@ ENEMIES = {
     },
     "onion": {
         "leg": "#7B2D6E",
-        "body": rect_from(0, 4, 30, 30, 0.5, 1.0),
-        "eyes": rect_from(1.2, -22.5, 12, 7),
+        "body": rect_from(0, 4, 36, 30, 0.5, 1.0),
+        "eyes": rect_from(1.4, -22.5, 14, 9),
         "build": build_onion,
         "frames": turn_frames("onion"),
         "add_eyes": onion_eyes,
     },
     "corn": {
         "leg": "#5F8F2E",
-        "body": rect_from(0, 3, 14, 24, 0.5, 1.0),
-        "eyes": rect_from(2.0, -13, 12, 7),
+        "body": rect_from(0, 3, 18, 24, 0.5, 1.0),
+        "eyes": rect_from(2.3, -13, 14, 9),
         "build": build_cob,
         "add_eyes": cob_eyes,
         "parts": {
-            "corn.huskBack": (rect_from(0, -2.2, 28, 10, 0.5, 0.0), build_husk_back),
-            "corn.huskFront": (rect_from(0, -2.2, 28, 10, 0.5, 0.0), build_husk_front),
-            "corn.silk": (rect_from(0, -19, 14, 8, 0.5, 1.0), build_silk),
+            "corn.huskBack": (rect_from(0, -2.2, 34, 10, 0.5, 0.0), build_husk_back),
+            "corn.huskFront": (rect_from(0, -2.2, 34, 10, 0.5, 0.0), build_husk_front),
+            "corn.silk": (rect_from(0, -19, 18, 8, 0.5, 1.0), build_silk),
         },
     },
 }
@@ -805,104 +808,106 @@ def hair_material():
     return material
 
 
-HEAD = Vector((0.9, 0.0, 13.3))
-HEAD_RADIUS = 5.3
+HEAD = Vector((1.2, 0.0, 13.3))
+HEAD_RADII = (6.9, 6.0, 5.3)
 
 
 def on_head(azimuth, z, lift=0.0):
     """A point on the head at height z (rig y = -z), turned `azimuth` from the camera towards +x."""
-    ring = math.sqrt(max(0.0, HEAD_RADIUS**2 - (z - HEAD.z) ** 2)) + lift
-    return Vector((HEAD.x + ring * math.sin(azimuth), -ring * math.cos(azimuth), z))
+    ring = math.sqrt(max(0.0, 1 - ((z - HEAD.z) / HEAD_RADII[2]) ** 2))
+    across, depth = HEAD_RADII[0] * ring + lift, HEAD_RADII[1] * ring + lift
+    return Vector((HEAD.x + across * math.sin(azimuth), -depth * math.cos(azimuth), z))
 
 
 def build_chef_head(scene, group):
-    place(scene, "head", ellipsoid("head", (HEAD_RADIUS,) * 3, 64), skin_material(), Matrix.Translation(HEAD), group)
-    hair = ellipsoid("hairCap", (5.35, 5.3, 5.15), 64)
-    place(scene, "hair", hair, hair_material(), Matrix.Translation(Vector((-0.6, 0.8, 14.2))), group)
-    for azimuth, z, size in ((0.05, 17.0, 1.5), (0.45, 17.2, 1.3), (-0.35, 17.0, 1.4)):
+    place(scene, "head", ellipsoid("head", HEAD_RADII, 64), skin_material(), Matrix.Translation(HEAD), group)
+    hair = ellipsoid("hairCap", (6.95, 6.0, 5.15), 64)
+    place(scene, "hair", hair, hair_material(), Matrix.Translation(Vector((-0.8, 0.8, 14.2))), group)
+    for azimuth, z, size in ((0.05, 17.0, 1.95), (0.45, 17.2, 1.7), (-0.35, 17.0, 1.8)):
         fringe = ellipsoid("fringe", (size, 0.9, 1.0))
         place(scene, "fringe", fringe, hair_material(), Matrix.Translation(on_head(azimuth, z, 0.1)), group)
-    nose = ellipsoid("nose", (0.95, 0.95, 0.95))
+    nose = ellipsoid("nose", (1.1, 1.0, 1.0))
     place(scene, "nose", nose, skin_material(), Matrix.Translation(on_head(0.55, 13.3, 0.35)), group)
     lips = glossy("lips", "#9E3D38", roughness=0.4, coat=0.3)
     smile = [on_head(a, 11.1 - 0.45 * math.sin(math.pi * (a - 0.2) / 0.5), 0.05) for a in np.linspace(0.2, 0.7, 12)]
-    place(scene, "mouth", tube("mouth", smile, [0.0] + [0.24] * 10 + [0.0], ring=12), lips, Matrix.Identity(4), group)
+    place(scene, "mouth", tube("mouth", smile, [0.0] + [0.27] * 10 + [0.0], ring=12), lips, Matrix.Identity(4), group)
 
 
 def chef_eyes(scene, group):
     eyes = [(on_head(a, 15.0, 0.15), a) for a in (0.15, 0.7)]
-    add_eyes(scene, group, eyes, 0.0, size=0.72, angry=False, brow_colour="#A9782C")
+    add_eyes(scene, group, eyes, 0.0, size=0.85, angry=False, brow_colour="#A9782C")
 
 
 def build_chef_hat(scene, group):
     """Toque: a pleated band with a puffed crown."""
     cloth = fabric("toque", "#F6F6F2", sheen=0.6, folds=0.9)
-    band = tube("band", [Vector((0.6, 0, z)) for z in (16.4, 16.45, 19.5, 19.55)], [0.0, 5.7, 5.7, 0.0], ring=64)
+    band = tube("band", [Vector((0.8, 0, z)) for z in (16.4, 16.45, 19.5, 19.55)], [0.0, 7.4, 7.4, 0.0], ring=64, squash=0.86)
     place(scene, "band", band, cloth, Matrix.Identity(4), group)
-    for x, z, r in ((-2.8, 22.6, 3.6), (2.2, 23.0, 3.8), (0.0, 25.4, 3.4), (-0.6, 21.0, 4.0), (3.4, 21.2, 3.0)):
-        place(scene, "puff", ellipsoid("puff", (r, r * 0.95, r)), cloth, Matrix.Translation(Vector((x, 0.0, z))), group)
+    for x, z, r in ((-3.7, 22.6, 3.6), (2.9, 23.0, 3.8), (0.0, 25.4, 3.4), (-0.8, 21.0, 4.0), (4.5, 21.2, 3.0)):
+        place(scene, "puff", ellipsoid("puff", (r * 1.25, r * 1.05, r)), cloth, Matrix.Translation(Vector((x, 0.0, z))), group)
 
 
 def build_chef_ponytail(scene, group):
     """Ponytail hanging from its tie at the rig origin, down and back (towards -x)."""
-    path = [(0.4, -0.2), (0.2, 0.3), (-1.2, 2.4), (-2.6, 5.2), (-3.3, 7.8), (-3.0, 9.6), (-2.7, 10.0)]
+    path = [(0.5, -0.2), (0.3, 0.3), (-1.6, 2.4), (-3.4, 5.2), (-4.3, 7.8), (-3.9, 9.6), (-3.5, 10.0)]
     centres = [rig_point(x, y) for x, y in path]
-    radii = [0.0, 1.5, 1.85, 1.6, 1.15, 0.55, 0.0]
+    radii = [0.0, 1.8, 2.2, 1.95, 1.4, 0.65, 0.0]
     place(scene, "ponytail", tube("ponytail", centres, radii, ring=48), hair_material(), Matrix.Identity(4), group)
     tie = glossy("tie", "#C8433C", roughness=0.4, coat=0.3)
-    place(scene, "tie", ellipsoid("tie", (0.9, 1.6, 1.6)), tie, Matrix.Translation(rig_point(0.4, 0.2)), group)
+    place(scene, "tie", ellipsoid("tie", (1.1, 1.8, 1.7)), tie, Matrix.Translation(rig_point(0.5, 0.2)), group)
 
 
 def build_chef_body(scene, group):
     """White jacket with two rows of buttons and a red neckerchief."""
     jacket = fabric("jacket", "#F4F4F0", sheen=0.5, folds=0.6)
     heights = [-3.6, -3.4, -2.0, 1.0, 3.6, 6.5, 8.4, 9.4, 9.8]
-    widths = [0.0, 3.4, 3.9, 3.4, 3.6, 4.4, 4.5, 2.6, 0.0]
-    torso = tube("torso", [Vector((0.0, 0.0, z)) for z in heights], widths, ring=64, squash=0.78)
+    widths = [0.0, 4.4, 5.05, 4.4, 4.7, 5.7, 5.85, 3.4, 0.0]
+    squash = 0.65
+    torso = tube("torso", [Vector((0.0, 0.0, z)) for z in heights], widths, ring=64, squash=squash)
     place(scene, "torso", torso, jacket, Matrix.Identity(4), group)
     for side in (-1, 1):
-        shoulder = ellipsoid("shoulder", (1.5, 1.4, 1.45))
-        place(scene, "shoulder", shoulder, jacket, Matrix.Translation(Vector((4.0 * side, 0.0, 7.2))), group)
+        shoulder = ellipsoid("shoulder", (1.85, 1.5, 1.5))
+        place(scene, "shoulder", shoulder, jacket, Matrix.Translation(Vector((5.2 * side, 0.0, 7.2))), group)
     buttons = glossy("buttons", "#D8D2C2", roughness=0.3, coat=0.6)
-    for x in (0.7, 2.3):
+    for x in (0.9, 3.0):
         for z in (6.0, 3.6, 1.2):
             radius = float(np.interp(z, heights, widths))
-            y = -radius * 0.78 * math.sqrt(max(0.0, 1 - (x / radius) ** 2))
-            place(scene, "button", ellipsoid("button", (0.45, 0.3, 0.45), 16), buttons, Matrix.Translation(Vector((x, y - 0.05, z))), group)
+            y = -radius * squash * math.sqrt(max(0.0, 1 - (x / radius) ** 2))
+            place(scene, "button", ellipsoid("button", (0.52, 0.3, 0.5), 16), buttons, Matrix.Translation(Vector((x, y - 0.05, z))), group)
     scarf = fabric("scarf", "#D8433C", sheen=0.3, folds=0.5)
-    place(scene, "collar", ellipsoid("collar", (2.9, 2.5, 1.1), 48), scarf, Matrix.Translation(Vector((0.3, -0.2, 9.2))), group)
-    place(scene, "knot", ellipsoid("knot", (1.2, 0.9, 1.0)), scarf, Matrix.Translation(Vector((1.2, -2.6, 8.5))), group)
-    for angle, offset in ((0.35, (0.6, 7.1)), (-0.25, (1.9, 7.2))):
-        tail = Matrix.Translation(Vector((offset[0], -2.9, offset[1]))) @ Matrix.Rotation(angle, 4, "Y")
-        place(scene, "tail", ellipsoid("tail", (0.8, 0.5, 1.6)), scarf, tail, group)
+    place(scene, "collar", ellipsoid("collar", (3.8, 2.7, 1.15), 48), scarf, Matrix.Translation(Vector((0.4, -0.2, 9.2))), group)
+    place(scene, "knot", ellipsoid("knot", (1.45, 0.95, 1.05)), scarf, Matrix.Translation(Vector((1.6, -2.8, 8.5))), group)
+    for angle, offset in ((0.35, (0.8, 7.1)), (-0.25, (2.5, 7.2))):
+        tail = Matrix.Translation(Vector((offset[0], -3.3, offset[1]))) @ Matrix.Rotation(angle, 4, "Y")
+        place(scene, "tail", ellipsoid("tail", (1.0, 0.5, 1.6)), scarf, tail, group)
 
 
 def build_chef_leg(scene, group):
     trousers = fabric("trousers", "#4F6FB5", sheen=0.3, folds=0.8)
-    leg = tube("trouser", [rig_point(0, y) for y in (-0.5, 0.2, 4.0, 7.2, 7.6)], [0.0, 1.65, 1.5, 1.4, 0.0], ring=32)
+    leg = tube("trouser", [rig_point(0, y) for y in (-0.5, 0.2, 4.0, 7.2, 7.6)], [0.0, 2.1, 1.95, 1.8, 0.0], ring=32)
     place(scene, "trouser", leg, trousers, Matrix.Identity(4), group)
     shoe = glossy("chefShoe", "#1E1E23", roughness=0.25, coat=0.8, coat_roughness=0.08)
-    place(scene, "shoe", ellipsoid("shoe", (2.3, 1.5, 1.1)), shoe, Matrix.Translation(rig_point(0.9, 7.8)), group)
+    place(scene, "shoe", ellipsoid("shoe", (2.8, 1.7, 1.1)), shoe, Matrix.Translation(rig_point(1.1, 7.8)), group)
 
 
 def build_chef_arm(scene, group):
     jacket = fabric("sleeve", "#F4F4F0", sheen=0.5, folds=0.5)
-    sleeve = tube("sleeve", [rig_point(0, y) for y in (0.0, 0.1, 3.0, 6.0, 6.4)], [0.0, 1.4, 1.3, 1.2, 0.0], ring=32)
+    sleeve = tube("sleeve", [rig_point(0, y) for y in (0.0, 0.1, 3.0, 6.0, 6.4)], [0.0, 1.7, 1.6, 1.5, 0.0], ring=32)
     place(scene, "sleeve", sleeve, jacket, Matrix.Identity(4), group)
-    place(scene, "shoulder", ellipsoid("shoulder", (1.5, 1.4, 1.45)), jacket, Matrix.Identity(4), group)
-    place(scene, "hand", ellipsoid("hand", (1.1, 1.0, 1.2)), skin_material(), Matrix.Translation(rig_point(0.1, 7.3)), group)
+    place(scene, "shoulder", ellipsoid("shoulder", (1.85, 1.5, 1.5)), jacket, Matrix.Identity(4), group)
+    place(scene, "hand", ellipsoid("hand", (1.35, 1.1, 1.3)), skin_material(), Matrix.Translation(rig_point(0.1, 7.3)), group)
 
 
 CHEF_PARTS = {
-    "chef.legLeft": (rect_from(0, 0, 8, 9, 0.5, 0.0), build_chef_leg),
-    "chef.legRight": (rect_from(0, 0, 8, 9, 0.5, 0.0), build_chef_leg),
+    "chef.legLeft": (rect_from(0, 0, 10, 9, 0.5, 0.0), build_chef_leg),
+    "chef.legRight": (rect_from(0, 0, 10, 9, 0.5, 0.0), build_chef_leg),
     "chef.armLeft": (rect_from(0, 0, 6, 11, 0.5, 0.18), build_chef_arm),
     "chef.armRight": (rect_from(0, 0, 6, 11, 0.5, 0.18), build_chef_arm),
     "chef.body": (rect_from(0, 4, 18, 14, 0.5, 1.0), build_chef_body),
-    "chef.head": (rect_from(0.5, -13.5, 16, 14), build_chef_head),
-    "chef.eyes": (rect_from(1.2, -15, 8, 5), chef_eyes),
-    "chef.hat": (rect_from(0, -16.4, 20, 13, 0.5, 1.0), build_chef_hat),
-    "chef.ponytail": (rect_from(0, 0, 8, 11, 0.85, 0.08), build_chef_ponytail),
+    "chef.head": (rect_from(0.2, -13.5, 20, 14), build_chef_head),
+    "chef.eyes": (rect_from(3.8, -15, 10, 6), chef_eyes),
+    "chef.hat": (rect_from(0, -16.4, 22, 13, 0.5, 1.0), build_chef_hat),
+    "chef.ponytail": (rect_from(0, 0, 10, 11, 0.8, 0.08), build_chef_ponytail),
 }
 
 

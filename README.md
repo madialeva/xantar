@@ -250,9 +250,10 @@ while the game is in the background.
 ### Screen and looks
 
 - The board sits in the middle of the screen, and the score, level, lives
-  and pepper shots are shown in **side panels**. On widescreen and 4:3 monitors
-  and on phones held sideways the game fills the whole screen; squarer screens
-  show bars above and below. The left panel also shows your best score.
+  and pepper shots are shown in **side panels**. On widescreen monitors and on
+  phones held sideways the game fills the whole screen, most of it with the
+  board; squarer screens leave a margin above and below. The left panel also
+  shows your best score.
 - The board keeps the 30 rows of the original, but its floors are a little
   further apart: one run of ladder leaves the chef some room under the floor
   above, so no one ever puts their head through it, and two, three or four runs
@@ -267,8 +268,9 @@ while the game is in the background.
   hips while its husk and its silk swing the other way, and the onion slice
   turns round and round.
 - Finished burgers stack on their plates piece on piece, like real ones.
-- The ladders are rendered too, in light birch wood with closely spaced rungs; the
-  platforms, plates, effects and panels are crisp **vector art**.
+- The ladders are rendered too, in wood painted **teal** with closely spaced rungs,
+  a colour none of the characters wears, so you can tell who is climbing at a
+  glance; the platforms, plates, effects and panels are crisp **vector art**.
 - The game looks best on a **Full HD** screen or larger; smaller screens show
   it scaled down.
 
