@@ -6,7 +6,7 @@ import { registerAppScheme, serveApp } from '../../electron/appProtocol';
 import { CHANNELS } from '../../electron/channels';
 import { createGameWindow } from '../../electron/window';
 import { SCENARIOS, type SmokeRun } from './scenarios';
-import { type Step, parseSize, parseSteps } from './steps';
+import { PAD_SIZE, type PadHold, type Step, parseSize, parseSteps } from './steps';
 
 interface RunResult {
   readonly name: string;
@@ -120,6 +120,27 @@ async function touchUp(window: BrowserWindow, id: number): Promise<void> {
   await sendTouches(window, 'touchStart');
 }
 
+/**
+ * Makes the page see an arcade stick without the standard mapping. Electron cannot simulate
+ * gamepads, so this replaces the function that the game reads them with on every frame.
+ */
+async function holdPad(window: BrowserWindow, { buttons, axes }: PadHold): Promise<void> {
+  const pad = {
+    id: 'Simulated arcade stick',
+    index: 0,
+    connected: true,
+    mapping: '',
+    axes,
+    buttons: Array.from({ length: PAD_SIZE.buttons }, (_unused, button) => ({
+      pressed: buttons.includes(button)
+    }))
+  };
+  await window.webContents.executeJavaScript(
+    `Object.defineProperty(navigator, 'getGamepads', {
+      configurable: true, value: () => [${JSON.stringify(pad)}] }); true`
+  );
+}
+
 async function perform(
   window: BrowserWindow,
   step: Step,
@@ -176,6 +197,9 @@ async function perform(
       return;
     case 'touchUp':
       await touchUp(window, step.id);
+      return;
+    case 'pad':
+      await holdPad(window, step);
       return;
     case 'size':
       window.setContentSize(step.width, step.height);

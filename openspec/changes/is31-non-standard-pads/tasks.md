@@ -12,7 +12,7 @@
 
 ## 3. Mando simulado en la prueba de humo
 
-- [ ] 3.1 Añadir el paso `pad` a `tools/smoke/steps.ts` (con su prueba en `steps.test.ts`, entradas mal escritas incluidas) y a `tools/smoke/main.ts`, que cambia `navigator.getGamepads` en la página por la palanca simulada; describirlo en la prueba de humo de `docs/MANUAL.md`; verificar con `npm run test` y reproduciendo el fallo de hoy: con `npm run smoke -- --name pad --steps "wait:3000,pad:b0,wait:200,pad:rest,wait:1500,shot:title"` la captura sigue en el título
+- [x] 3.1 Añadir el paso `pad` a `tools/smoke/steps.ts` (con su prueba en `steps.test.ts`, entradas mal escritas incluidas) y a `tools/smoke/main.ts`, que cambia `navigator.getGamepads` en la página por la palanca simulada; describirlo en la prueba de humo de `docs/MANUAL.md`; verificar con `npm run test` y reproduciendo el fallo de hoy: con `npm run smoke -- --name pad --steps "wait:3000,pad:b0,wait:200,pad:rest,wait:1500,shot:title"` la captura sigue en el título
 
 ## 4. Uso en el juego
 
